@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNAB - Portal HL</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="auth-container" class="login-container">
+        <div class="panel-left">
+            <div class="logo">
+                <h2>UNAB</h2>
+                <p>Universidad Autónoma de Bucaramanga</p>
+            </div>
+            <div class="welcome-text">
+                <h1 id="banner-title">Bienvenido de nuevo a tu portal UNAB</h1>
+                <p id="banner-desc">Inicia sesión para acceder a tu información académica, horas libres y servicios universitarios.</p>
+            </div>
+            <div class="footer-icons">
+                <span>🎓 Gestión académica</span>
+                <span>🕒 Ahorra tiempo</span>
+                <span>📅 Horas libres</span>
+            </div>
+        </div>
+
+        <div class="panel-right">
+            
+            <div id="view-login" class="form-box">
+                <h2>Iniciar sesión</h2>
+                <p class="subtitle">Ingresa tus credenciales para continuar.</p>
+                <form id="form-login">
+                    <label>CORREO INSTITUCIONAL</label>
+                    <input type="email" placeholder="usuario@unab.edu.co" value="diego.ramirez@unab.edu.co" required>
+                    
+                    <label>CONTRASEÑA</label>
+                    <input type="password" placeholder="Ingresa tu contraseña" value="12345678" required>
+                    
+                    <div class="form-options">
+                        <label><input type="checkbox" checked> Recordarme</label>
+                        <a href="#">¿Olvidaste tu contraseña?</a>
+                    </div>
+                    <button type="submit" class="btn-submit">Iniciar sesión →</button>
+                </form>
+                <p class="switch-text">¿No tienes una cuenta? <a href="#" onclick="toggleAuthMode(true)">Regístrate aquí</a></p>
+            </div>
+
+            <div id="view-register" class="form-box hidden">
+                <h2>Crear cuenta</h2>
+                <p class="subtitle">Ingresa tus datos institucionales para registrarte.</p>
+                <form id="form-register-action">
+                    <label>NOMBRE COMPLETO</label>
+                    <input type="text" placeholder="Ej. Juan Pérez" required>
+                    
+                    <label>CORREO INSTITUCIONAL</label>
+                    <div class="email-group">
+                        <input type="text" placeholder="usuario" required>
+                        <span>@unab.edu.co</span>
+                    </div>
+                    
+                    <label>PROGRAMA ACADÉMICO</label>
+                    <select required>
+                        <option value="">Selecciona tu programa</option>
+                        <option value="Sistemas">Ingeniería de Sistemas</option>
+                        <option value="Derecho">Derecho</option>
+                        <option value="Medicina">Medicina</option>
+                    </select>
+                    
+                    <div class="form-row">
+                        <div>
+                            <label>CONTRASEÑA</label>
+                            <input type="password" placeholder="••••••••" required>
+                        </div>
+                        <div>
+                            <label>CONFIRMAR CONTRASEÑA</label>
+                            <input type="password" placeholder="••••••••" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-submit">Crear cuenta →</button>
+                </form>
+                <p class="switch-text">¿Ya tienes una cuenta? <a href="#" onclick="toggleAuthMode(false)">Iniciar sesión</a></p>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="main-dashboard" class="dashboard-wrapper hidden">
+        
+        <aside class="sidebar">
+            <div class="logo-area"><h2>UNAB<span> HL</span></h2></div>
+            <div class="user-profile">
+                <div class="avatar-box"></div>
+                <h3 id="nav-user-name">Diego</h3>
+                <p id="nav-user-role">Estudiante UNAB</p>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="#" id="menu-inicio" class="active" onclick="switchTab('inicio')">Inicio</a>
+                <a href="#" id="menu-horas" onclick="switchTab('horas')">Mis horas libres</a>
+                <a href="#" id="menu-lugares" onclick="switchTab('lugares')">Lugares</a>
+                <a href="#" id="menu-perfil" onclick="switchTab('perfil')">Mi perfil</a>
+                <a href="#" id="menu-config" onclick="switchTab('config')">Configuración</a>
+                <hr class="menu-divider">
+                <a href="#" class="logout-btn" onclick="logout()">Cerrar Sesión</a>
+            </nav>
+        </aside>
+
+        <main class="content-area">
+            
+            <section id="tab-inicio" class="tab-content">
+                <header class="content-header">
+                    <h1>¡Hola, <span class="user-display">Diego</span>! 👋</h1>
+                    <p>Bienvenido a tu panel de control académico.</p>
+                </header>
+                
+                <div class="grid-two-columns">
+                    <div class="dashboard-card">
+                        <h3>Resumen de Horas Libres</h3>
+                        <p class="card-subtitle">Tu progreso actual en horas libres.</p>
+                        <div class="progress-block">
+                            <div class="progress-ring"><span id="ring-text">32 / 120</span></div>
+                            <div class="progress-legend">
+                                <p>🟢 <strong id="lbl-completadas">32</strong> Completadas</p>
+                                <p>🔵 <strong id="lbl-pendientes">88</strong> Pendientes</p>
+                            </div>
+                        </div>
+                        <div class="info-alert" id="panel-alert">Te faltan 88 horas libres para completar tu requisito.</div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h3>Registra tus horas</h3>
+                        <p class="card-subtitle">Lleva control de tus horas realizadas.</p>
+                        <form id="quick-add-hours-form">
+							<label>CANTIDAD DE HORAS</label>
+							<input type="number" id="input-hours-count" min="1" max="120" placeholder="Ej. 3" required>
+    
+							<label>NOMBRE DEL ESPACIO / LUGAR</label>
+							<input type="text" id="input-place-name" placeholder="Ej. Biblioteca Central, Gimnasio CSU" required>
+    
+							<label>NOMBRE DEL EVENTO / ACTIVIDAD</label>
+							<input type="text" id="input-event-name" placeholder="Ej. Apoyo en lectura, Entrenamiento guiado" required>
+    
+							<button type="submit" class="btn-submit">Registrar Horas</button>
+						</form>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-horas" class="tab-content hidden">
+                <header class="content-header">
+                    <h1>Mis horas libres registradas</h1>
+                    <p>Consulta el historial de las horas libres que has completado.</p>
+                </header>
+                <div class="dashboard-card full-width">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Actividad</th>
+                                <th>Horas</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-history-body">
+                            <tr>
+                                <td>12 mayo, 2026</td>
+                                <td>Entrenamiento guiado Deportivo (Gimnasio)</td>
+                                <td><span class="badge">2 horas</span></td>
+                                <td class="status-approved">🟢 Aprobado</td>
+                            </tr>
+                            <tr>
+                                <td>9 mayo, 2026</td>
+                                <td>Apoyo en evento cultural (Cafetería Casona)</td>
+                                <td><span class="badge">3 horas</span></td>
+                                <td class="status-approved">🟢 Aprobado</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="tab-lugares" class="tab-content hidden">
+                <header class="content-header">
+                    <h1>Lugares disponibles</h1>
+                    <p>Explora y descubre los espacios habilitados en tu campus.</p>
+                </header>
+                <div class="places-grid">
+                    <div class="place-item-card">
+                        <h4>Biblioteca Central</h4>
+                        <p>Zona Académica - Espacio silencioso para estudiar e investigar.</p>
+                        <span class="place-tag">Capacidad: 32 personas</span>
+                    </div>
+                    <div class="place-item-card">
+                        <h4>Gimnasio CSU</h4>
+                        <p>Centro de Servicios Universitarios - Equipamiento para acondicionamiento físico.</p>
+                        <span class="place-tag">Capacidad: 40 personas</span>
+                    </div>
+                    <div class="place-item-card">
+                        <h4>Sala de Estudio 3</h4>
+                        <p>Edificio E, Piso 2 - Trabajo colaborativo y grupal con reserva.</p>
+                        <span class="place-tag">Capacidad: 8 personas</span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-perfil" class="tab-content hidden">
+                <header class="content-header">
+                    <h1>Mi perfil</h1>
+                    <p>Consulta y actualiza tu información personal institucional.</p>
+                </header>
+                <div class="dashboard-card profile-card">
+                    <div class="profile-layout">
+                        <div class="profile-avatar"></div>
+                        <div class="profile-info-grid">
+                            <p><strong>Nombre Completo:</strong> <span class="user-display">Diego Andrés Ramírez Gómez</span></p>
+                            <p><strong>Correo Institucional:</strong> <span id="profile-email">diego.ramirez@unab.edu.co</span></p>
+                            <p><strong>Programa Académico:</strong> <span id="profile-program">Ingeniería de Sistemas</span></p>
+                            <p><strong>Campus Principal:</strong> Campus El Jardín</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-config" class="tab-content hidden">
+                <header class="content-header">
+                    <h1>Configuración</h1>
+                    <p>Administra tus preferencias y la seguridad de tu cuenta universitaria.</p>
+                </header>
+                <div class="dashboard-card">
+                    <h3 style="margin-bottom:15px; color:var(--purple);">Seguridad</h3>
+                    <button class="btn-submit" style="background:#555; max-width:250px; margin-bottom:10px;">Cambiar contraseña</button>
+                    <p style="font-size:13px; color:#666;">Última modificación hace 2 meses.</p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
